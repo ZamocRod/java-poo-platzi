@@ -1,55 +1,38 @@
 package platzi.play;
 
 import platzi.play.contenido.Pelicula;
+import platzi.play.plataforma.Plataforma;
 import platzi.play.plataforma.Usuario;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.Scanner;
+import platzi.play.util.ScannerUtils;
 
 public class Main {
+    public static final String NOMBRE_PLATAFORMA = "Platzi pley pley";
+    public static final String VERSION = "1.0.0";
     public static void main(String[] args) {
-        System.out.println("Platzi play");
+        Plataforma plataforma = new Plataforma(NOMBRE_PLATAFORMA);
+        System.out.println(NOMBRE_PLATAFORMA + " versión:" + VERSION);
+        //Toma de datos
 
-        Pelicula pelicula = new Pelicula();
-        Usuario usuario = new Usuario();
+        String nombreUsuario = ScannerUtils.capturarTexto("Escribe el nombre del usuario:");
+        String emailUsuario = ScannerUtils.capturarTexto("E-mail del usuario:");
+        String nombre = ScannerUtils.capturarTexto("Escribe el nombre del contenido");
+        String genero = ScannerUtils.capturarTexto("Escribe el genero del contenido");
+        int duracion = ScannerUtils.capturarNumero("Escribe la duración del contenido");
+        double calificicacion = ScannerUtils.capturarDouble("Escribe la calificación del contenido");
 
+        //Inicialización de usuario y pelicula
+        Usuario usuario = new Usuario(nombreUsuario, emailUsuario);
+        Pelicula pelicula = new Pelicula(nombre ,duracion, genero, calificicacion);
+        Pelicula pelicula1 = new Pelicula("IT" , 123 , "Comedia");
+        plataforma.agregar(pelicula);
+        plataforma.agregar(pelicula1);
+        System.out.println("Número de elementos en la plataforma: " + plataforma.getContenido().size());
+        plataforma.eliminar(pelicula);
+        plataforma.mostrarTitulos();
 
-        pelicula.titulo = "El señor color noche";
-        pelicula.fechaEstreno = LocalDate.of(1969, 1, 1);
-        pelicula.genero = "Crimenes";
-        pelicula.calificar(4.49);
-        pelicula.duracion = 120;
-
-        long duracionLong = pelicula.duracion;
-        int calificacionInt = (int) pelicula.calificacion;
-        long numeroDePremiosLong = Long.parseLong("3222");
-
-        System.out.println("Calificación " +  calificacionInt + "\n");
-        System.out.println("Duracion: " + duracionLong + "\n");
-        System.out.println("Premios " + numeroDePremiosLong + "\n");
-        System.out.println(pelicula.obtenerFichaTecnica());
-
-        usuario.nombre = "uan";
-        //usuario.fechaRegistro = LocalDateTime.now();
-        usuario.fechaRegistro = LocalDateTime.of(2019, 12, 31, 14, 23 , 52, 3);
         System.out.println("El usuario " + usuario.nombre + " se registró en la fecha:" + usuario.fechaRegistro);
         usuario.ver(pelicula);
-        /*System.out.println("Como la cuarta vez aprendiendo Java, Platzi plei");
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("¿Como se perro mi llama?");
-        String nombre = scanner.nextLine();
-        System.out.println("El nombre del llama se perro " + nombre);
-        System.out.println("Y que tan cucho es?");
-        int edad = scanner.nextInt();
-        System.out.println("El edad de mi perrito es " + edad);
-        System.out.println(nombre + " puede ver contenido +" + edad);
-        System.out.println("CUÁNTO ES 2*2?????");
-        int respuesta = scanner.nextInt();
-        if(respuesta == 4){
-            System.out.println("Uy todo bien todo bien");
-        }
-        System.out.println("No salio muy listo mi perro");*/
+
 
     }
 }
